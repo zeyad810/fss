@@ -1,0 +1,667 @@
+/**
+ * WooCommerce Product Swiper Custom Styles
+ * Integrates Swiper.js with WooCommerce product blocks
+ */
+
+/* ==========================================================================
+   Product Swiper Container
+   ========================================================================== */
+
+/* Constraint for product grid layout */
+.wc-block-product-template .wc-block-product {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  max-width: 100%;
+}
+
+.wc-product-swiper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #f8f9fa;
+}
+
+/* Override for products with Swiper - ensure hover detection works */
+.wc-block-product.has-product-swiper {
+  position: relative;
+  z-index: 1;
+}
+
+.wc-block-product.has-product-swiper .wc-product-swiper {
+  z-index: 2;
+}
+
+/* Product image container with Swiper */
+.wc-block-components-product-image.has-product-swiper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+.wc-block-components-product-image.has-product-swiper a {
+  display: block;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Swiper Slides & Images
+   ========================================================================== */
+
+.wc-product-swiper .swiper-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  display: flex;
+  box-sizing: border-box;
+}
+
+.wc-product-swiper .swiper-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.wc-product-swiper .swiper-slide img {
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+  border: none;
+  transition: transform 0.3s ease;
+}
+
+/* Hover effect for images - only when not hovering wishlist/quick view */
+.wc-block-product:hover .wc-product-swiper .swiper-slide img {
+  transform: scale(1.05);
+}
+
+/* Ensure Swiper doesn't block hover events on overlay elements */
+.wc-product-swiper {
+  pointer-events: auto;
+}
+
+.wc-product-swiper .swiper-container {
+  pointer-events: none;
+}
+
+.wc-product-swiper .swiper-slide {
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Navigation Buttons
+   ========================================================================== */
+
+.wc-product-swiper .swiper-button-prev,
+.wc-product-swiper .swiper-button-next {
+  position: absolute;
+  top: 50%;
+  width: 32px;
+  height: 32px;
+  margin-top: -16px;
+  z-index: 12;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  border: none;
+  font-size: 14px;
+  font-weight: bold;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(0.8);
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+  pointer-events: auto;
+}
+
+.wc-product-swiper .swiper-button-prev:after,
+.wc-product-swiper .swiper-button-next:after {
+  font-family: swiper-icons;
+  font-size: 14px;
+  font-weight: 900;
+  color: #fff;
+}
+
+.wc-product-swiper .swiper-button-prev {
+  left: 8px;
+}
+
+.wc-product-swiper .swiper-button-next {
+  right: 8px;
+}
+
+/* Show navigation on product hover (not just Swiper hover) */
+.wc-block-product:hover .wc-product-swiper .swiper-button-prev,
+.wc-block-product:hover .wc-product-swiper .swiper-button-next {
+  opacity: 1;
+  visibility: visible;
+  transform: scale(1);
+}
+
+.wc-product-swiper .swiper-button-prev:hover,
+.wc-product-swiper .swiper-button-next:hover {
+  transform: scale(1.1);
+}
+
+/* Disabled state */
+.wc-product-swiper .swiper-button-disabled {
+  opacity: 0.3 !important;
+  cursor: not-allowed;
+}
+
+/* ==========================================================================
+   Pagination Dots
+   ========================================================================== */
+
+.wc-product-swiper .swiper-pagination {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  z-index: 12;
+  pointer-events: auto;
+}
+
+.wc-product-swiper .swiper-pagination-bullet {
+  width: 8px;
+  height: 8px;
+  display: inline-block;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.5);
+  opacity: 1;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+}
+
+.wc-product-swiper .swiper-pagination-bullet-active {
+  background: #fff;
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+  transform: scale(1.2);
+}
+
+.wc-product-swiper .swiper-pagination-bullet:hover {
+  background: rgba(255, 255, 255, 0.8);
+  transform: scale(1.1);
+}
+
+/* ==========================================================================
+   Mobile Responsive Design
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .wc-product-swiper .swiper-button-prev,
+  .wc-product-swiper .swiper-button-next {
+    width: 28px;
+    height: 28px;
+    margin-top: -14px;
+    font-size: 12px;
+    opacity: 0.8;
+    visibility: visible;
+    transform: scale(1);
+  }
+
+  .wc-product-swiper .swiper-button-prev {
+    left: 4px;
+  }
+
+  .wc-product-swiper .swiper-button-next {
+    right: 4px;
+  }
+
+  .wc-product-swiper .swiper-pagination {
+    bottom: 8px;
+  }
+
+  .wc-product-swiper .swiper-pagination-bullet {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ==========================================================================
+   Integration with WooCommerce Blocks
+   ========================================================================== */
+
+/* Ensure proper spacing with other product elements */
+.wc-block-product.has-product-swiper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+}
+
+/* Constrain the product image container */
+.wc-block-product .wc-block-components-product-image {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  display: block;
+}
+
+/* Hide default WooCommerce image when Swiper is active */
+.wc-block-components-product-image.has-product-swiper
+  > a
+  > img:not(.swiper-slide img) {
+  display: none;
+}
+
+/* Preserve overlay elements like sale badges */
+.wc-product-swiper + .wc-block-components-product-image__inner-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  pointer-events: none;
+}
+
+.wc-product-swiper + .wc-block-components-product-image__inner-container * {
+  pointer-events: auto;
+}
+
+/* Ensure wishlist and quick view stay above Swiper */
+.wc-block-product .tinv-wishlist {
+  position: absolute;
+  right: 20px;
+  top: 10px;
+  width: fit-content !important;
+  z-index: 15 !important;
+  pointer-events: auto;
+}
+
+.woocommerce .wc-block-product a.quick_view {
+  position: absolute;
+  right: 14px;
+  top: 40px;
+  z-index: 15 !important;
+  pointer-events: auto;
+}
+
+/* ==========================================================================
+   Loading State
+   ========================================================================== */
+
+.wc-product-swiper.swiper-initialized {
+  background: transparent;
+}
+
+.wc-product-swiper:not(.swiper-initialized) {
+  background: #f8f9fa;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wc-product-swiper:not(.swiper-initialized)::before {
+  content: "⟳";
+  font-size: 24px;
+  color: #666;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* ==========================================================================
+   Theme Integration & Accessibility
+   ========================================================================== */
+
+/* Focus states for accessibility */
+.wc-product-swiper .swiper-button-prev:focus,
+.wc-product-swiper .swiper-button-next:focus,
+.wc-product-swiper .swiper-pagination-bullet:focus {
+  outline: 2px solid #005cee;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .wc-product-swiper .swiper-button-prev,
+  .wc-product-swiper .swiper-button-next {
+    background: #000;
+    border: 2px solid #fff;
+  }
+
+  .wc-product-swiper .swiper-pagination-bullet {
+    background: #000;
+    border: 2px solid #fff;
+  }
+
+  .wc-product-swiper .swiper-pagination-bullet-active {
+    background: #fff;
+    border-color: #000;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .wc-product-swiper .swiper-slide img,
+  .wc-product-swiper .swiper-button-prev,
+  .wc-product-swiper .swiper-button-next,
+  .wc-product-swiper .swiper-pagination-bullet {
+    transition: none;
+  }
+
+  .wc-product-swiper:hover .swiper-slide img {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   Print Styles
+   ========================================================================== */
+
+@media print {
+  .wc-product-swiper .swiper-button-prev,
+  .wc-product-swiper .swiper-button-next,
+  .wc-product-swiper .swiper-pagination {
+    display: none !important;
+  }
+
+  .wc-product-swiper {
+    page-break-inside: avoid;
+  }
+}
+
+.wc-block-product-template__responsive.columns-3 {
+  display: grid !important;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  grid-template-columns: repeat(2, 1fr) !important;
+}
+
+/* lg ≥ 1024px → 3 columns */
+@media (min-width: 1024px) {
+  .wc-block-product-template__responsive.columns-3 {
+    grid-template-columns: repeat(3, 1fr) !important;
+  }
+}
+
+/* xl ≥ 1280px → 4 columns */
+@media (min-width: 1280px) {
+  .wc-block-product-template__responsive.columns-3 {
+    grid-template-columns: repeat(4, 1fr) !important;
+  }
+}
+
+.wc-block-product-template {
+  .wp-block-button.wc-block-components-product-button
+    .wc-block-components-product-button__button {
+    align-items: center;
+    border-style: none;
+    display: inline-flex;
+    justify-content: center;
+    line-height: inherit;
+    overflow: hidden;
+    white-space: normal;
+    word-break: normal;
+    border-radius: 0 !important;
+    font-size: 0 !important;
+    padding: 8px !important;
+    margin-bottom: 0 !important;
+  }
+
+  .wc-block-components-product-button__button::before {
+    content: "";
+    width: 20px;
+    height: 20px;
+    background-color: currentColor;
+
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M15.55 13c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 20.01 4H5.21L4.27 2H1v2h2l3.6 7.59-1.35 2.44A2 2 0 0 0 7 17h12v-2H7l1.1-2h7.45ZM6.16 6h12.15l-2.76 5H8.53L6.16 6ZM7 18a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm10 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z'/></svg>")
+      no-repeat center;
+
+    mask-size: contain;
+    -webkit-mask-size: contain;
+  }
+  .wc-block-product-template__responsive > li {
+    margin-block-start: 0;
+  }
+  .wc-block-product {
+    position: relative;
+  }
+  .wp-block-button.wc-block-components-product-button {
+    width: fit-content !important;
+    position: absolute;
+    right: 20px;
+    top: 85%;
+  }
+  .has-text-align-center {
+    text-align: start !important;
+  }
+  .wp-block-post-title {
+    font-size: clamp(0.875rem, 0.7602rem + 0.4898vw, 1.25rem) !important;
+    line-height: 1 !important;
+    margin-bottom: 8px !important;
+  }
+  .wc-block-components-product-price {
+    font-size: clamp(0.875rem, 0.7602rem + 0.4898vw, 1.25rem) !important;
+    line-height: 1 !important;
+    margin-bottom: 8px !important;
+  }
+  .tinv-wishlist {
+    position: absolute;
+    right: 20px;
+    top: 10px;
+    width: fit-content !important;
+    z-index: 15 !important;
+  }
+  .tinvwl_add_to_wishlist-text {
+    display: none;
+  }
+  .tinv-wishlist.tinvwl-after-add-to-cart .tinvwl_add_to_wishlist_button {
+    margin: 0 !important;
+  }
+  .tinvwl_add_to_wishlist_button {
+    border: none;
+    background: none;
+    padding: 0;
+    margin: 0;
+    width: 20px;
+    height: 20px;
+  }
+
+  /* Wishlist hover states - including for products with Swiper */
+  .tinv-wishlist .tinvwl_add_to_wishlist_button.tinvwl-icon-heart:before,
+  .woocommerce
+    ul.products
+    li.product
+    a.tinvwl-button.tinvwl_add_to_wishlist_button.tinvwl-icon-heart:before,
+  .woocommerce-page
+    ul.products
+    li.product
+    a.tinvwl-button.tinvwl-icon-heart.tinvwl_add_to_wishlist_button:before,
+  a.wishlist_products_counter.top_wishlist-heart:before,
+  span.wishlist_products_counter.top_wishlist-heart:before,
+  a.sidr-class-wishlist_products_counter.sidr-class-top_wishlist-heart:before {
+    content: "\e909";
+    display: inline-block;
+    font-family: tinvwl-webfont !important;
+    speak: none;
+    font-style: normal;
+    font-weight: 400;
+    font-variant: normal;
+    text-transform: none;
+    line-height: 1;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-size: 28px;
+    vertical-align: top;
+    margin-right: 5px;
+    opacity: 0;
+    -webkit-transition: opacity 0.3s ease;
+    transition: opacity 0.3s ease;
+  }
+
+  /* Show wishlist on product hover - including products with Swiper */
+  .wc-block-product:hover
+    .tinv-wishlist
+    .tinvwl_add_to_wishlist_button.tinvwl-icon-heart:before,
+  .wc-block-product.has-product-swiper:hover
+    .tinv-wishlist
+    .tinvwl_add_to_wishlist_button.tinvwl-icon-heart:before,
+  .woocommerce
+    ul.products
+    li.product
+    a.tinvwl-button.tinvwl_add_to_wishlist_button.tinvwl-icon-heart:before,
+  .woocommerce-page
+    ul.products
+    li.product
+    a.tinvwl-button.tinvwl-icon-heart.tinvwl_add_to_wishlist_button:before,
+  a.wishlist_products_counter.top_wishlist-heart:before,
+  span.wishlist_products_counter.top_wishlist-heart:before,
+  a.sidr-class-wishlist_products_counter.sidr-class-top_wishlist-heart:before {
+    opacity: 1;
+  }
+
+  wc-block-components-product-sale-badge
+    alignright
+    wc-block-components-product-sale-badge--align-right {
+    display: none !important;
+  }
+  @media (width <= 500px) {
+    .wp-block-button.wc-block-components-product-button {
+      width: fit-content !important;
+      position: absolute;
+      right: 10px;
+      top: 75%;
+    }
+  }
+
+  .editor-styles-wrapper
+    .wc-block-grid__products
+    .wc-block-grid__product
+    .wc-block-components-product-image
+    .wc-block-components-product-sale-badge--align-right,
+  .wc-block-components-product-image
+    .wc-block-components-product-sale-badge--align-right {
+    display: none !important;
+  }
+  @media (width <= 767px) {
+    .tinv-wishlist .tinvwl_add_to_wishlist_button.tinvwl-icon-heart:before,
+    .woocommerce
+      ul.products
+      li.product
+      a.tinvwl-button.tinvwl_add_to_wishlist_button.tinvwl-icon-heart:before,
+    .woocommerce-page
+      ul.products
+      li.product
+      a.tinvwl-button.tinvwl-icon-heart.tinvwl_add_to_wishlist_button:before,
+    a.wishlist_products_counter.top_wishlist-heart:before,
+    span.wishlist_products_counter.top_wishlist-heart:before,
+    a.sidr-class-wishlist_products_counter.sidr-class-top_wishlist-heart:before {
+      opacity: 1;
+    }
+    /* Show quick view on hover - including products with Swiper */
+    .wc-block-product:hover a.quick_view,
+    .wc-block-product.has-product-swiper:hover a.quick_view {
+      opacity: 1;
+    }
+  }
+
+  @media (width <=400px) {
+    .wp-block-button.wc-block-components-product-button {
+      width: fit-content !important;
+      position: absolute;
+      right: 10px;
+      top: 70%;
+    }
+    .wp-block-post-title {
+      max-width: 70%;
+    }
+    .wc-block-components-product-price {
+      max-width: 70%;
+    }
+  }
+}
+.woocommerce a.quick_view {
+  position: absolute;
+  right: 14px;
+  top: 40px;
+  opacity: 0;
+  -webkit-transition: opacity 0.3s ease;
+  transition: opacity 0.3s ease;
+  font-size: 0 !important;
+  background-color: transparent;
+}
+.woocommerce a.quick_view::before {
+  content: "";
+  width: 26px;
+  height: 26px;
+  display: inline-block;
+  background-color: transparent;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path fill='%23000000' d='M12 5c-7 0-10 7-10 7s3 7 10 7 10-7 10-7-3-7-10-7Zm0 11a4 4 0 1 1 0-8 4 4 0 0 1 0 8Z'/></svg>")
+    no-repeat center;
+  background-size: contain;
+}
+
+/* Show quick view on hover - including products with Swiper */
+.wc-block-product:hover a.quick_view,
+.wc-block-product:focus-within a.quick_view,
+.wc-block-product.has-product-swiper:hover a.quick_view,
+.wc-block-product.has-product-swiper:focus-within a.quick_view {
+  opacity: 1;
+}
+
+@media (width <= 767px) {
+  .woocommerce a.quick_view {
+    opacity: 1;
+  }
+}
+.woocommerce a.quick_view {
+  color: black;
+}
+
+/* Count Down */
+.revx-d-flex {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  /* padding: clamp(0.28125rem, 0.176rem + 0.449vw, 0.625rem) */
+  /* clamp(0.4375rem, 0.3418rem + 0.4082vw, 0.75rem) !important; */
+  background-color: #fff !important;
+  width: clamp(2.5rem, 2.0026rem + 2.1224vw, 4.125rem);
+  height: clamp(2.5rem, 2.0026rem + 2.1224vw, 4.125rem);
+  font-size: clamp(0.875rem, 0.7602rem + 0.4898vw, 1.25rem);
+  justify-content: center !important;
+}
+[data-smart-tag="shopSubheading"] {
+  display: none !important;
+}
+.revx-countdown-digit-wrapper {
+  align-items: center !important;
+  justify-content: center !important;
+  position: absolute;
+  left: 50%;
+  top: -165px;
+  transform: translate(-50%, 50%);
+}

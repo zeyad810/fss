@@ -1,0 +1,118 @@
+/*
+Theme Name: Twenty Twenty-Four
+Theme URI: https://wordpress.org/themes/twentytwentyfour/
+Author: the WordPress team
+Author URI: https://wordpress.org
+Description: Twenty Twenty-Four is designed to be flexible, versatile and applicable to any website. Its collection of templates and patterns tailor to different needs, such as presenting a business, blogging and writing or showcasing work. A multitude of possibilities open up with just a few adjustments to color and typography. Twenty Twenty-Four comes with style variations and full page designs to help speed up the site building process, is fully compatible with the site editor, and takes advantage of new design tools introduced in WordPress 6.4.
+Requires at least: 6.4
+Tested up to: 6.9
+Requires PHP: 7.0
+Version: 1.4
+License: GNU General Public License v2 or later
+License URI: http://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: twentytwentyfour
+Tags: one-column, custom-colors, custom-menu, custom-logo, editor-style, featured-images, full-site-editing, block-patterns, rtl-language-support, sticky-post, threaded-comments, translation-ready, wide-blocks, block-styles, style-variations, accessibility-ready, blog, portfolio, news
+*/
+
+.wc-block-components-product-image.tt4-product-image-has-slider a {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.tt4-product-slider {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f7f7f7;
+}
+
+.tt4-product-slider__track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+.tt4-product-slider__slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+}
+
+.tt4-product-slider__slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tt4-product-slider__nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2rem;
+  height: 2rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.5);
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.tt4-product-slider__nav--prev {
+  left: 0.5rem;
+}
+
+.tt4-product-slider__nav--next {
+  right: 0.5rem;
+}
+
+.wc-block-components-product-image.tt4-product-image-has-slider:hover
+  .tt4-product-slider__nav,
+.wc-block-components-product-image.tt4-product-image-has-slider:focus-within
+  .tt4-product-slider__nav {
+  opacity: 1;
+}
+
+.tt4-product-slider__dots {
+  position: absolute;
+  left: 50%;
+  bottom: 0.6rem;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.4rem;
+  z-index: 2;
+}
+
+.tt4-product-slider__dot {
+  width: 0.45rem;
+  height: 0.45rem;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+  padding: 0;
+}
+
+.tt4-product-slider__dot[aria-current="true"] {
+  background: #fff;
+}
+
+@media (max-width: 782px) {
+  .tt4-product-slider__nav {
+    opacity: 1;
+    width: 1.75rem;
+    height: 1.75rem;
+  }
+}
+
